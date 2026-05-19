@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plantilla de Registro Animal y Árbol Genealógico</title>
+    <style>
+        /* Estilos globales y de diseño */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #d9dee5;
+            color: #333333;
+            margin: 0;
+            padding: 28px 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 8.5in;
+            min-height: 11in;
+            max-width: calc(100vw - 32px);
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 10mm;
+            border-radius: 2px;
+            box-shadow: 0 10px 35px rgba(31, 45, 61, 0.18);
+            position: relative;
+        }
+
+        /* Botón de acción para el usuario */
+        .no-print-zone {
+            text-align: right;
+            margin-bottom: 30px;
+        }
+
+        .btn-download {
+            background-color: #2b579a;
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .btn-download:hover {
+            background-color: #1e3d70;
+        }
+
+        /* Encabezado Principal */
+        .header-banner {
+            background-color: #2b579a;
+            color: #ffffff;
+            padding: 25px;
+            margin: -10mm -10mm 30px -10mm;
+            border-top-left-radius: 2px;
+            border-top-right-radius: 2px;
+            text-align: center;
+        }
+
+        .header-banner h1 {
+            margin: 0;
+            font-size: 24px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .header-banner p {
+            margin: 8px 0 0 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Secciones */
+        h2 {
+            color: #2b579a;
+            font-size: 16px;
+            border-left: 4px solid #2b579a;
+            padding-left: 10px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Tablas de Información */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border: 1px solid #e0e0e0;
+        }
+
+        th {
+            background-color: #f7f9fa;
+            color: #444444;
+            font-weight: 600;
+            width: 30%;
+        }
+
+        .table-health th {
+            width: auto;
+            background-color: #2b579a;
+            color: #ffffff;
+        }
+
+        /* Árbol Genealógico Gráfico */
+        .family-tree {
+            width: 100%;
+            border: 1px solid #d8e1e8;
+            background:
+                linear-gradient(90deg, rgba(43, 87, 154, 0.04) 0 1px, transparent 1px 100%),
+                linear-gradient(180deg, rgba(43, 87, 154, 0.04) 0 1px, transparent 1px 100%),
+                #fbfcfd;
+            background-size: 22px 22px;
+            border-radius: 8px;
+            padding: 18px;
+            margin-bottom: 25px;
+            overflow-x: auto;
+        }
+
+        .pedigree-chart {
+            min-width: 740px;
+        }
+
+        .pedigree-labels,
+        .pedigree-row {
+            display: grid;
+            grid-template-columns: 1.1fr 1.35fr 1.35fr 1.7fr;
+            gap: 12px;
+            align-items: stretch;
+        }
+
+        .pedigree-labels {
+            margin-bottom: 10px;
+            color: #607d8b;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .pedigree-row + .pedigree-row {
+            margin-top: 16px;
+        }
+
+        .pedigree-line {
+            position: relative;
+        }
+
+        .pedigree-line::before {
+            content: "";
+            position: absolute;
+            left: -12px;
+            top: 50%;
+            width: 12px;
+            height: 2px;
+            background-color: #9fb3bf;
+            transform: translateY(-50%);
+        }
+
+        .pedigree-branch {
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+            gap: 10px;
+            position: relative;
+        }
+
+        .pedigree-branch.great-grandparents {
+            grid-template-rows: repeat(4, 1fr);
+        }
+
+        .pedigree-branch::before {
+            content: "";
+            position: absolute;
+            left: -7px;
+            top: 24px;
+            bottom: 24px;
+            width: 2px;
+            background-color: #9fb3bf;
+        }
+
+        .pedigree-card {
+            position: relative;
+            min-height: 74px;
+            border: 1px solid #d5dde3;
+            border-left: 5px solid #2b579a;
+            background-color: #ffffff;
+            border-radius: 7px;
+            padding: 10px 11px;
+            box-shadow: 0 2px 8px rgba(43, 87, 154, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .pedigree-card::after {
+            content: "";
+            position: absolute;
+            right: -13px;
+            top: 50%;
+            width: 13px;
+            height: 2px;
+            background-color: #9fb3bf;
+            transform: translateY(-50%);
+        }
+
+        .pedigree-branch .pedigree-card::before {
+            content: "";
+            position: absolute;
+            left: -8px;
+            top: 50%;
+            width: 8px;
+            height: 2px;
+            background-color: #9fb3bf;
+            transform: translateY(-50%);
+        }
+
+        .pedigree-row > .pedigree-branch:last-child .pedigree-card::after {
+            display: none;
+        }
+
+        .pedigree-card.main {
+            border-left-color: #2e7d32;
+            background: linear-gradient(135deg, #ffffff 0%, #edf7ef 100%);
+        }
+
+        .pedigree-card.male {
+            border-left-color: #1565c0;
+        }
+
+        .pedigree-card.female {
+            border-left-color: #c2185b;
+        }
+
+        .pedigree-role {
+            color: #455a64;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .pedigree-name {
+            margin-top: 4px;
+            color: #263238;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .pedigree-meta {
+            margin-top: 4px;
+            color: #78909c;
+            font-size: 11px;
+            line-height: 1.25;
+        }
+
+        .gender-m { color: #1565c0; font-weight: bold; }
+        .gender-f { color: #c2185b; font-weight: bold; }
+        .specimen { color: #2e7d32; font-weight: bold; }
+
+        .placeholder-text {
+            color: #999999;
+            font-style: italic;
+        }
+
+        .page-break-before {
+            break-before: auto;
+        }
+
+        .sheet-one {
+            display: block;
+        }
+
+        .cabin-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .cabin-card {
+            border: 1px solid #dfe6ec;
+            border-left: 4px solid #2b579a;
+            border-radius: 6px;
+            background-color: #ffffff;
+            padding: 12px;
+        }
+
+        .cabin-card h3 {
+            margin: 0 0 8px 0;
+            color: #2b579a;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .cabin-card p {
+            margin: 4px 0;
+            font-size: 12px;
+            line-height: 1.3;
+        }
+
+        .cabin-card strong {
+            color: #444444;
+        }
+
+        /* Configuración de Impresión / PDF */
+        @page {
+            size: letter;
+            margin: 10mm;
+        }
+
+        @media print {
+            body {
+                background-color: #ffffff;
+                padding: 0;
+                font-size: 9px;
+            }
+            .container {
+                box-shadow: none;
+                padding: 0;
+                width: 100%;
+                max-width: none;
+            }
+            .no-print-zone {
+                display: none;
+            }
+            .header-banner {
+                margin: 0 0 10px 0;
+                padding: 12px 14px;
+                border-radius: 0;
+            }
+            .header-banner h1 {
+                font-size: 17px;
+            }
+            .header-banner p {
+                margin-top: 3px;
+                font-size: 10px;
+            }
+            .sheet-one {
+                min-height: calc(11in - 20mm);
+                display: flex;
+                flex-direction: column;
+            }
+            .cabin-info {
+                gap: 6px;
+                margin-bottom: 6px;
+            }
+            .cabin-card {
+                border-left-width: 3px;
+                border-radius: 4px;
+                padding: 5px 6px;
+            }
+            .cabin-card h3 {
+                margin-bottom: 3px;
+                font-size: 7.8px;
+                letter-spacing: 0.2px;
+            }
+            .cabin-card p {
+                margin: 1px 0;
+                font-size: 7.4px;
+                line-height: 1.14;
+            }
+            h2 {
+                font-size: 10px;
+                margin-top: 10px;
+                margin-bottom: 5px;
+                padding-left: 6px;
+                border-left-width: 3px;
+                letter-spacing: 0.2px;
+                page-break-after: avoid;
+            }
+            table {
+                margin-bottom: 8px;
+                font-size: 9px;
+            }
+            th, td {
+                padding: 4px 6px;
+                line-height: 1.22;
+            }
+            th {
+                width: 28%;
+            }
+            tr {
+                page-break-inside: avoid;
+            }
+            .page-break-before {
+                break-before: page;
+                page-break-before: always;
+                margin-top: 0;
+            }
+            .family-tree {
+                flex: 1;
+                display: flex;
+                overflow: visible;
+                padding: 8px;
+                margin-bottom: 0;
+                background: #ffffff;
+                border-radius: 5px;
+            }
+            .pedigree-chart {
+                min-width: 0;
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+            }
+            .pedigree-labels,
+            .pedigree-row {
+                grid-template-columns: 1fr 1.08fr 1.18fr 1.45fr;
+                gap: 6px;
+            }
+            .pedigree-labels {
+                margin-bottom: 3px;
+                font-size: 6px;
+                letter-spacing: 0.35px;
+            }
+            .pedigree-row + .pedigree-row {
+                margin-top: 6px;
+            }
+            .pedigree-row {
+                flex: 1;
+            }
+            .pedigree-branch {
+                gap: 4px;
+            }
+            .pedigree-branch::before {
+                left: -4px;
+                top: 14px;
+                bottom: 14px;
+                width: 1px;
+            }
+            .pedigree-card {
+                min-height: 38px;
+                border-left-width: 3px;
+                border-radius: 4px;
+                padding: 5px 6px;
+                box-shadow: none;
+            }
+            .pedigree-line::before {
+                left: -6px;
+                width: 6px;
+                height: 1px;
+            }
+            .pedigree-card::after {
+                right: -7px;
+                width: 7px;
+                height: 1px;
+            }
+            .pedigree-branch .pedigree-card::before {
+                left: -5px;
+                width: 5px;
+                height: 1px;
+            }
+            .pedigree-role {
+                font-size: 6.8px;
+                letter-spacing: 0.15px;
+            }
+            .pedigree-name {
+                margin-top: 1px;
+                font-size: 8.2px;
+                line-height: 1.1;
+            }
+            .pedigree-meta {
+                margin-top: 1px;
+                font-size: 7px;
+                line-height: 1.08;
+            }
+        }
+
+        @media (max-width: 760px) {
+            body {
+                padding: 12px;
+                display: block;
+            }
+            .container {
+                max-width: 100%;
+                padding: 10mm;
+            }
+            .header-banner {
+                margin: -10mm -10mm 24px -10mm;
+            }
+            .family-tree {
+                padding: 12px;
+            }
+            .pedigree-chart {
+                min-width: 700px;
+            }
+            .cabin-info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Botón interactivo superior (No se mostrará en el PDF definitivo) -->
+        <div class="no-print-zone">
+            <button class="btn-download" onclick="window.print()">📥 Guardar / Descargar PDF</button>
+        </div>
+
+        <div class="sheet-one">
+        <!-- Banner de Encabezado -->
+        <div class="header-banner">
+            <h1>Ficha de Registro y Pedigrí Animal</h1>
+            <p>Documentación Oficial e Historial Genealógico</p>
+        </div>
+
+        <!-- Información de la Cabaña -->
+        <div class="cabin-info">
+            <div class="cabin-card">
+                <h3>Cabaña Santa Rosa</h3>
+                <p><strong>Fecha:</strong> 13/5/2026</p>
+                <p><strong>Teléfono:</strong> 69405387</p>
+                <p><strong>Correo:</strong> cabanasantarosa01@gmail.com</p>
+                <p><strong>Código cabaña:</strong> 28-A</p>
+            </div>
+            <div class="cabin-card">
+                <h3>Propietario / Criadero</h3>
+                <p><strong>Propietario:</strong> Ricardo Limpias Mateff</p>
+                <p><strong>Criador:</strong> Cabaña Santa Rosa</p>
+                <p><strong>Dirección:</strong> Portachuelo</p>
+                <p><strong>Ciudad:</strong> Santa Cruz</p>
+            </div>
+        </div>
+
+        <!-- 1. Información General -->
+        <h2>1. Información General</h2>
+        <table>
+            <tr>
+                <th>Nombre del Animal:</th>
+                <td><span class="placeholder-text">[Ej. Zeus / Identificador o Código]</span></td>
+            </tr>
+            <tr>
+                <th>Arete:</th>
+                <td><span class="placeholder-text">[Nº de arete]</span></td>
+            </tr>
+            <tr>
+                <th>ABSID:</th>
+                <td><span class="placeholder-text">[Código ABSID]</span></td>
+            </tr>
+            <tr>
+                <th>Especie:</th>
+                <td><span class="placeholder-text">[Ej. Ovino]</span></td>
+            </tr>
+            <tr>
+                <th>Raza:</th>
+                <td><span class="placeholder-text">[Ej. Dorper / Santa Inez]</span></td>
+            </tr>
+            <tr>
+                <th>Fecha de Nacimiento:</th>
+                <td><span class="placeholder-text">[DD/MM/AAAA]</span></td>
+            </tr>
+            <tr>
+                <th>Sexo:</th>
+                <td><span class="placeholder-text">[Macho / Hembra]</span></td>
+            </tr>
+            <tr>
+                <th>Peso:</th>
+                <td><span class="placeholder-text">[Peso actual en kg]</span></td>
+            </tr>
+            <tr>
+                <th>Estado Actual:</th>
+                <td><span class="placeholder-text">[Activo / Retirado / Fallecido]</span></td>
+            </tr>
+        </table>
+
+        <!-- 2. Árbol Genealógico -->
+        <h2>2. Árbol Genealógico (Esquema de Pedigrí)</h2>
+        <div class="family-tree">
+            <div class="pedigree-chart" aria-label="Árbol genealógico gráfico de cuatro generaciones">
+                <div class="pedigree-labels" aria-hidden="true">
+                    <span>Ejemplar</span>
+                    <span>Padres</span>
+                    <span>Abuelos</span>
+                    <span>Bisabuelos</span>
+                </div>
+
+                <div class="pedigree-row">
+                    <div class="pedigree-card main">
+                        <span class="pedigree-role specimen">Ejemplar Central</span>
+                        <span class="pedigree-name placeholder-text">[Nombre del Animal]</span>
+                        <span class="pedigree-meta placeholder-text">[Código / Registro]</span>
+                    </div>
+
+                    <div class="pedigree-card male pedigree-line">
+                        <span class="pedigree-role gender-m">♂ Padre</span>
+                        <span class="pedigree-name placeholder-text">[Nombre del Padre]</span>
+                        <span class="pedigree-meta placeholder-text">Reg. Nº [0000]</span>
+                    </div>
+
+                    <div class="pedigree-branch pedigree-line">
+                        <div class="pedigree-card male">
+                            <span class="pedigree-role gender-m">♂ Abuelo Paterno</span>
+                            <span class="pedigree-name placeholder-text">[Nombre]</span>
+                            <span class="pedigree-meta placeholder-text">Reg. Nº [0000]</span>
+                        </div>
+                        <div class="pedigree-card female">
+                            <span class="pedigree-role gender-f">♀ Abuela Paterna</span>
+                            <span class="pedigree-name placeholder-text">[Nombre]</span>
+                            <span class="pedigree-meta placeholder-text">Reg. Nº [0000]</span>
+                        </div>
+                    </div>
+
+                    <div class="pedigree-branch great-grandparents pedigree-line">
+                        <div class="pedigree-card male">
+                            <span class="pedigree-role gender-m">♂ Bisabuelo Paterno P.</span>
+                            <span class="pedigree-name placeholder-text">[Nombre]</span>
+                            <span class="pedigree-meta placeholder-text">Padre del abuelo paterno</span>
+                        </div>
+                        <div class="pedigree-card female">
+                            <span class="pedigree-role gender-f">♀ Bisabuela Paterna M.</span>
+                            <span class="pedigree-name placeholder-text">[Nombre]</span>
+                            <span class="pedigree-meta placeholder-text">Madre del abuelo paterno</span>
+                        </div>
+                        <div class="pedigree-card male">
+                            <span class="pedigree-role gender-m">♂ Bisabuelo Paterno P.</span>
+                            <span class="pedigree-name placeholder-text">[Nombre]</span>
+                            <span class="pedigree-meta placeholder-text">Padre de la abuela paterna</span>
+                        </div>
+                        <div class="pedigree-card female">
+                            <span class="pedigree-role gender-f">♀ Bisabuela Paterna M.</span>
+                            <span class="pedigree-name placeholder-text">[Nombre]</span>
+                            <span class="pedigree-meta placeholder-text">Madre de la abuela paterna</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pedigree-row">
+                    <div class="pedigree-card main" aria-hidden="true">
+                        <span class="pedigree-role specimen">Mismo Ejemplar</span>
+                        <span class="pedigree-name placeholder-text">[Nombre del Animal]</span>
+                        <span class="pedigree-meta placeholder-text">Línea materna</span>
+                    </div>
+
+                    <div class="pedigree-card female pedigree-line">
+                        <span class="pedigree-role gender-f">♀ Madre</span>
+                        <span class="pedigree-name placeholder-text">[Nombre de la Madre]</span>
+                        <span class="pedigree-meta placeholder-text">Reg. Nº [0000]</span>
+                    </div>
+
+                    <div class="pedigree-branch pedigree-line">
+                        <div class="pedigree-card male">
+                            <span class="pedigree-role gender-m">♂ Abuelo Materno</span>
+                            <span class="pedigree-name placeholder-text">[Nombre]</span>
+                            <span class="pedigree-meta placeholder-text">Reg. Nº [0000]</span>
+                        </div>
+                        <div class="pedigree-card female">
+                            <span class="pedigree-role gender-f">♀ Abuela Materna</span>
+                            <span class="pedigree-name placeholder-text">[Nombre]</span>
+                            <span class="pedigree-meta placeholder-text">Reg. Nº [0000]</span>
+                        </div>
+                    </div>
+
+                    <div class="pedigree-branch great-grandparents pedigree-line">
+                        <div class="pedigree-card male">
+                            <span class="pedigree-role gender-m">♂ Bisabuelo Materno P.</span>
+                            <span class="pedigree-name placeholder-text">[Nombre]</span>
+                            <span class="pedigree-meta placeholder-text">Padre del abuelo materno</span>
+                        </div>
+                        <div class="pedigree-card female">
+                            <span class="pedigree-role gender-f">♀ Bisabuela Materna M.</span>
+                            <span class="pedigree-name placeholder-text">[Nombre]</span>
+                            <span class="pedigree-meta placeholder-text">Madre del abuelo materno</span>
+                        </div>
+                        <div class="pedigree-card male">
+                            <span class="pedigree-role gender-m">♂ Bisabuelo Materno P.</span>
+                            <span class="pedigree-name placeholder-text">[Nombre]</span>
+                            <span class="pedigree-meta placeholder-text">Padre de la abuela materna</span>
+                        </div>
+                        <div class="pedigree-card female">
+                            <span class="pedigree-role gender-f">♀ Bisabuela Materna M.</span>
+                            <span class="pedigree-name placeholder-text">[Nombre]</span>
+                            <span class="pedigree-meta placeholder-text">Madre de la abuela materna</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Historial Clínico -->
+        </div>
+
+        <h2 class="page-break-before">3. Historial Clínico y Sanitario</h2>
+        <table class="table-health">
+            <thead>
+                <tr>
+                    <th style="color:#fff;">Fecha</th>
+                    <th style="color:#fff;">Evento / Control / Vacuna</th>
+                    <th style="color:#fff;">Profesional</th>
+                    <th style="color:#fff;">Observaciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="placeholder-text">[DD/MM/AA]</span></td>
+                    <td><span class="placeholder-text">[Ej. Vacuna de Rabia]</span></td>
+                    <td><span class="placeholder-text">[Dr. Nombre]</span></td>
+                    <td><span class="placeholder-text">[Próxima dosis en 1 año]</span></td>
+                </tr>
+                <tr>
+                    <td><span class="placeholder-text">[DD/MM/AA]</span></td>
+                    <td><span class="placeholder-text">[Ej. Control de peso]</span></td>
+                    <td><span class="placeholder-text">[Dra. Nombre]</span></td>
+                    <td><span class="placeholder-text">[Excelente condición general]</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- 4. Notas y Observaciones -->
+        <h2>4. Notas de Comportamiento y Logros</h2>
+        <table>
+            <tr>
+                <th>Temperamento:</th>
+                <td><span class="placeholder-text">[Ej. Dócil, altamente sociable, equilibrado, apto para convivencia]</span></td>
+            </tr>
+            <tr>
+                <th>Títulos / Premios:</th>
+                <td><span class="placeholder-text">[Ej. Campeón de Estructura 2025 / Certificaciones de Trabajo]</span></td>
+            </tr>
+            <tr>
+                <th>Notas de Crianza:</th>
+                <td><span class="placeholder-text">[Espacio libre para detallar líneas de sangre, alimentación específica o datos relevantes]</span></td>
+            </tr>
+        </table>
+
+    </div>
+
+</body>
+</html>
