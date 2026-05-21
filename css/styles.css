@@ -298,7 +298,7 @@ th {
 
 .pedigree-content-grid {
     display: grid;
-    grid-template-columns: 21% 25% 25% 29%;
+    grid-template-columns: 26% 34% 40%;
     gap: 12px;
     align-items: stretch;
     position: relative;
@@ -313,8 +313,61 @@ th {
     position: relative;
 }
 
-.col-specimen {
+.col-specimen,
+.col-gen-0 {
     justify-content: center;
+}
+
+.pedigree-slot {
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+}
+
+.pedigree-slot > * {
+    width: 100%;
+}
+
+.pedigree-slot-empty {
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px dashed var(--border-card);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.btn-add-ancestor {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--tree-color);
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.add-ancestor-label {
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.btn-delete-ancestor {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 11px;
 }
 
 /* Ramas Conectoras por Columna */
@@ -980,7 +1033,7 @@ tr:hover .btn-row-delete:hover {
         display: block;
     }
     .pedigree-content-grid {
-        grid-template-columns: 21% 25% 25% 29%;
+        grid-template-columns: 26% 34% 40%;
         gap: 6px;
         min-height: 260px;
     }

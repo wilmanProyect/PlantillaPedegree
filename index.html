@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/Logo.png" type="image/png">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -92,28 +93,85 @@
                 <!-- Marca de agua dentro del árbol -->
                 <img src="assets/Logo-Negro.png" class="watermark-bg-tree" alt="Watermark">
 
-                <!-- Botones y Breadcrumbs de navegación superior -->
-                <div class="tree-navigation-bar no-print">
-                    <span class="nav-label">Explorando Linaje:</span>
-                    <div class="breadcrumbs" id="tree-breadcrumbs">
-                        <!-- Generado dinámicamente en scripts.js -->
+                <div class="pedigree-chart" aria-label="Árbol genealógico de hasta 6 generaciones">
+                    <div class="pedigree-content-grid" id="pedigree-grid">
+                        
+                        <!-- GENERACIÓN 0: EJEMPLAR -->
+                        <div class="pedigree-col col-gen-0">
+                            <div class="pedigree-card main" id="card-main">
+                                <span class="pedigree-role">EJEMPLAR</span>
+                                <div class="pedigree-field">Nombre: <span class="pedigree-name" id="main-name">[Nombre]</span></div>
+                                <div class="pedigree-field">ABSID: <span class="pedigree-meta" id="main-meta">[ABSID]</span></div>
+                            </div>
+                        </div>
+
+                        <!-- GENERACIÓN 1: PADRE, MADRE -->
+                        <div class="pedigree-col col-gen-1">
+                            <div id="slot-father" class="pedigree-slot"></div>
+                            <div id="slot-mother" class="pedigree-slot"></div>
+                        </div>
+
+                        <!-- GENERACIÓN 2: 4 ABUELOS -->
+                        <div class="pedigree-col col-gen-2">
+                            <div id="slot-gpf" class="pedigree-slot"></div>
+                            <div id="slot-gpm" class="pedigree-slot"></div>
+                            <div id="slot-gmf" class="pedigree-slot"></div>
+                            <div id="slot-gmm" class="pedigree-slot"></div>
+                        </div>
+
+                        <!-- GENERACIÓN 3: 8 BISABUELOS -->
+                        <div class="pedigree-col col-gen-3" style="display: none;">
+                            <div id="slot-gg1" class="pedigree-slot"></div>
+                            <div id="slot-gg2" class="pedigree-slot"></div>
+                            <div id="slot-gg3" class="pedigree-slot"></div>
+                            <div id="slot-gg4" class="pedigree-slot"></div>
+                            <div id="slot-gg5" class="pedigree-slot"></div>
+                            <div id="slot-gg6" class="pedigree-slot"></div>
+                            <div id="slot-gg7" class="pedigree-slot"></div>
+                            <div id="slot-gg8" class="pedigree-slot"></div>
+                        </div>
+
+                        <!-- GENERACIÓN 4: 16 ANCESTROS (opcional, si se necesita hasta 6 gen) -->
+                        <div class="pedigree-col col-gen-4" style="display: none;">
+                            <div id="slot-ggg1" class="pedigree-slot"></div>
+                            <div id="slot-ggg2" class="pedigree-slot"></div>
+                            <div id="slot-ggg3" class="pedigree-slot"></div>
+                            <div id="slot-ggg4" class="pedigree-slot"></div>
+                            <div id="slot-ggg5" class="pedigree-slot"></div>
+                            <div id="slot-ggg6" class="pedigree-slot"></div>
+                            <div id="slot-ggg7" class="pedigree-slot"></div>
+                            <div id="slot-ggg8" class="pedigree-slot"></div>
+                            <div id="slot-ggg9" class="pedigree-slot"></div>
+                            <div id="slot-ggg10" class="pedigree-slot"></div>
+                            <div id="slot-ggg11" class="pedigree-slot"></div>
+                            <div id="slot-ggg12" class="pedigree-slot"></div>
+                            <div id="slot-ggg13" class="pedigree-slot"></div>
+                            <div id="slot-ggg14" class="pedigree-slot"></div>
+                            <div id="slot-ggg15" class="pedigree-slot"></div>
+                            <div id="slot-ggg16" class="pedigree-slot"></div>
+                        </div>
+
                     </div>
                 </div>
 
-                <div class="pedigree-chart" aria-label="Árbol genealógico de cuatro generaciones">
-                    <div class="pedigree-content-grid">
-                        
-                        <!-- Columna 1: Ejemplar -->
-                        <div class="pedigree-col col-specimen">
-                            <div class="pedigree-card main">
-                                <span class="pedigree-role specimen">EJEMPLAR</span>
-                                <div class="pedigree-field"><span class="pedigree-name placeholder-text" contenteditable="true" id="main-name-1">[Nombre]</span></div>
-                                <div class="pedigree-field">ABSID: <span class="pedigree-meta placeholder-text" contenteditable="true" id="main-meta-1">[ABSID]</span></div>
-                            </div>
-                        </div>
-                        
+                <!-- Plantillas para tarjetas de ancestros (creadas dinámicamente por JS) -->
+                <template id="ancestor-card-template">
+                    <div class="pedigree-card ancestor-card">
+                        <span class="pedigree-role ancestor-role"></span>
+                        <div class="pedigree-field">Nombre: <span class="pedigree-name ancestor-name" contenteditable="true"></span></div>
+                        <div class="pedigree-field">ABSID: <span class="pedigree-meta ancestor-meta" contenteditable="true"></span></div>
+                        <button class="btn-delete-ancestor no-print" title="Eliminar ancestro">❌</button>
                     </div>
-                </div>
+                </template>
+
+                <!-- Template para slot vacío con disparador + -->
+                <template id="empty-slot-trigger">
+                    <div class="pedigree-slot-empty">
+                        <button class="btn-add-ancestor" type="button" title="Añadir ancestro">+</button>
+                        <span class="add-ancestor-label"></span>
+                    </div>
+                </template>
+
             </div>
         </div>
 
@@ -133,7 +191,7 @@
                         <th style="width: 30%;">Observaciones</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody id="medical-history-table-body">
                     <tr>
                         <td><span class="placeholder-text" contenteditable="true">[DD/MM/AA]</span></td>
                         <td><span class="placeholder-text" contenteditable="true">[Ej. Vacuna de Rabia]</span></td>
@@ -141,7 +199,7 @@
                         <td>
                             <div class="action-cell-container">
                                 <span class="placeholder-text" contenteditable="true">[Próxima dosis en 1 año]</span>
-                                <button class="btn-row-delete no-print" onclick="deleteMedicalRow(this)" title="Eliminar registro">❌</button>
+                                <button class="btn-delete-medical-row no-print" type="button" title="Eliminar registro">❌</button>
                             </div>
                         </td>
                     </tr>
@@ -152,7 +210,7 @@
                         <td>
                             <div class="action-cell-container">
                                 <span class="placeholder-text" contenteditable="true">[Excelente condición general]</span>
-                                <button class="btn-row-delete no-print" onclick="deleteMedicalRow(this)" title="Eliminar registro">❌</button>
+                                <button class="btn-delete-medical-row no-print" type="button" title="Eliminar registro">❌</button>
                             </div>
                         </td>
                     </tr>
@@ -161,7 +219,7 @@
 
             <!-- Acciones del Historial Clínico (No se imprimen) -->
             <div class="no-print-zone medical-actions-bar">
-                <button class="btn-add-row" onclick="addMedicalRow()">➕ Añadir Registro Clínico</button>
+                <button class="btn-add-row" id="add-medical-row-btn" type="button">➕ Añadir Registro Clínico</button>
             </div>
 
             <!-- 4. Notas y Observaciones -->
